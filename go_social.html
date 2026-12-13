@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GO Marinduque Moments</title>
+<style>
+:root{--teal:#3f8f8a;--teal-d:#2d6b68;--sand:#f1f8f7;--ink:#22363a;--muted:#5f7b7d;--card:#fff;--line:#d3e8e4;--gold:#f3d27a;--orange:#f28500;--red:#b3261e;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sand:#0f1f1e;--ink:#e4f2ef;--muted:#9dbcb8;--card:#172b29;--line:#2c4a47;--teal:#7fd1c6;--teal-d:#a6e3da}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:var(--safe-t) 0 calc(var(--safe-b) + 90px)}
+header{background:linear-gradient(135deg,#5aa9a0,#3f8f8a 55%,#8fbfa8);color:#fff;padding:18px 16px 16px;border-radius:0 0 26px 26px}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{margin:0;font-size:1.3rem}
+header p{margin:4px 0 0;font-size:.82rem;opacity:.95}
+header a{color:#fff;font-size:.82rem;font-weight:700}
+.me{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700;cursor:pointer}
+main{max-width:600px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.pad{padding:14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:var(--sand);color:var(--ink);font-family:inherit}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:var(--teal-d);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--teal-d);border:2px solid var(--teal)}
+.btn.sm{display:inline-block;width:auto;padding:8px 14px;font-size:.85rem}
+.btn:disabled{opacity:.5}
+.previews{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.previews div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.previews img{width:100%;height:100%;object-fit:cover}
+.previews button{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;cursor:pointer}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer}
+.chips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));color:#1f3a38;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.ph b{display:block;font-size:.92rem}
+.ph small{color:var(--muted);font-size:.75rem}
+.spot{margin-left:auto;font-size:.72rem;background:rgba(63,143,138,.15);color:var(--teal-d);border-radius:999px;padding:4px 10px;font-weight:700;text-align:right}
+.imgs{display:grid;gap:3px}
+.imgs.n1{grid-template-columns:1fr}.imgs.n2,.imgs.n4{grid-template-columns:1fr 1fr}.imgs.n3{grid-template-columns:1fr 1fr}
+.imgs.n3 img:first-child{grid-column:1/3}
+.imgs img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in;max-height:420px;aspect-ratio:4/3}
+.imgs.n1 img{aspect-ratio:auto;max-height:520px}
+.cap{padding:10px 14px 4px;font-size:.95rem;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.acts{display:flex;gap:6px;padding:6px 10px 10px}
+.acts button{border:0;background:none;color:var(--muted);font-size:.9rem;font-weight:700;padding:8px 10px;border-radius:10px;cursor:pointer}
+.acts button.liked{color:var(--red)}
+.acts .del{margin-left:auto}
+.cm{padding:0 14px 12px}
+.cm p{margin:6px 0;font-size:.88rem;word-break:break-word}
+.cm form{display:flex;gap:6px;margin-top:8px}
+.cm form input{padding:9px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.hint{font-size:.76rem;color:var(--muted)}
+.fab{position:fixed;right:16px;bottom:calc(18px + var(--safe-b));padding:14px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--orange),#e0503f);color:#fff;font-weight:800;font-size:1rem;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer;z-index:20}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:60;padding:10px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.lb button{position:absolute;top:calc(10px + var(--safe-t));right:12px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:1.2rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.open{display:flex}
+.sheet{background:var(--card);width:100%;max-width:600px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + var(--safe-b))}
+.sheet h2{margin:0 0 4px;font-size:1.1rem;color:var(--teal-d)}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>📸 GO Marinduque Moments</h1>
+    <button class="me" id="meBtn" type="button">Set name</button>
+  </div>
+  <p>Share your vacation photos from Marinduque’s spots and scenery.</p>
+  <br>
+  <a href="ferry-vehicle-registration.html">🎫 Ferry Vehicle Registration</a>
+  <a href="https://go-marinduque.vercel.app/">← Back to GO Marinduque</a>
+</header>
+
+<main>
+  <input id="q" type="search" placeholder="Search captions, places or people" style="margin-bottom:10px">
+  <div class="chips" id="chips"></div>
+  <div id="feed"></div>
+  <p class="hint" id="store" style="text-align:center"></p>
+</main>
+
+<button class="fab" id="fab" type="button">＋ Share photo</button>
+
+<div class="modal" id="postModal">
+  <div class="sheet">
+    <h2>Share a Marinduque moment</h2>
+    <p class="hint" style="margin:0">Up to 4 photos. Only post photos you took and places you are happy to share.</p>
+    <label for="photos">Photos</label>
+    <input type="file" id="photos" accept="image/*" multiple>
+    <div class="previews" id="previews"></div>
+    <label for="spot">Where was this?</label>
+    <select id="spot"></select>
+    <label for="cap">Caption</label>
+    <textarea id="cap" rows="3" maxlength="500" placeholder="Tell us about your trip…"></textarea>
+    <button class="btn" id="postBtn" type="button" style="margin-top:14px">Post</button>
+    <button class="btn alt" id="cancelBtn" type="button" style="margin-top:8px">Cancel</button>
+  </div>
+</div>
+
+<div class="modal" id="nameModal">
+  <div class="sheet">
+    <h2>Your display name</h2>
+    <p class="hint" style="margin:0">This name appears on your posts and comments.</p>
+    <label for="nameIn">Name</label>
+    <input id="nameIn" maxlength="30" autocomplete="nickname">
+    <button class="btn" id="nameSave" type="button" style="margin-top:14px">Save</button>
+  </div>
+</div>
+
+<div class="lb" id="lb"><button type="button" id="lbX" aria-label="Close">✕</button><img id="lbImg" alt=""></div>
+
+<script>
+(function(){
+var PK='gom_social_posts_v1',UK='gom_social_me_v1';
+var SPOTS=['Boac Cathedral & Heritage Town','Tres Reyes Islands','Malbog Sulfur Spring','Bathala Caves','Poctoy White Beach','Maniwaya Island','Mt. Malindig','Butterfly & Bee Farm','Moriones Festival','Sunset & Seascape','Other scenery'];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lj(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+var posts=lj(PK,[]);if(!Array.isArray(posts))posts=[];
+var me=lj(UK,null);
+var filter='',pending=[];
+
+function savePosts(){try{localStorage.setItem(PK,JSON.stringify(posts));return true}catch(e){return false}}
+function ago(t){var s=(Date.now()-t)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';if(s<604800)return Math.floor(s/86400)+' d ago';return new Date(t).toLocaleDateString()}
+function ensureMe(cb){if(me&&me.name){cb();return}openName(cb)}
+
+/* name */
+var afterName=null;
+function openName(cb){afterName=cb||null;$('nameIn').value=me?me.name:'';$('nameModal').classList.add('open');setTimeout(function(){$('nameIn').focus()},50)}
+function paintMe(){$('meBtn').textContent=me&&me.name?'👤 '+me.name:'Set name'}
+$('meBtn').addEventListener('click',function(){openName()});
+$('nameSave').addEventListener('click',function(){
+  var n=$('nameIn').value.trim();if(!n){$('nameIn').focus();return}
+  me={id:(me&&me.id)||('u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),name:n};
+  try{localStorage.setItem(UK,JSON.stringify(me))}catch(e){}
+  $('nameModal').classList.remove('open');paintMe();render();
+  if(afterName){var f=afterName;afterName=null;f()}
+});
+$('nameModal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+
+/* filters */
+function paintChips(){
+  var all=['All'].concat(SPOTS);
+  $('chips').innerHTML=all.map(function(s){return '<button type="button" data-s="'+esc(s==='All'?'':s)+'" class="'+((s==='All'?'':s)===filter?'on':'')+'">'+esc(s)+'</button>'}).join('');
+}
+$('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.s;paintChips();render()});
+$('q').addEventListener('input',render);
+$('spot').innerHTML=SPOTS.map(function(s){return '<option>'+esc(s)+'</option>'}).join('');
+
+/* feed */
+function render(){
+  var q=$('q').value.trim().toLowerCase();
+  var list=posts.filter(function(p){
+    if(filter&&p.spot!==filter)return false;
+    return !q||(p.caption+' '+p.spot+' '+p.author).toLowerCase().indexOf(q)>-1;
+  }).sort(function(a,b){return b.ts-a.ts});
+  $('feed').innerHTML=list.length?list.map(postHtml).join(''):'<div class="empty">'+(posts.length?'No posts match your search.':'No photos yet. Be the first to share a Marinduque moment!')+'</div>';
+  var bytes=0;try{bytes=(localStorage.getItem(PK)||'').length}catch(e){}
+  $('store').textContent='Photos are saved on this device ('+(bytes/1048576).toFixed(1)+' MB of about 5 MB used).';
+}
+function postHtml(p){
+  var mine=me&&p.uid===me.id,liked=me&&p.likes.indexOf(me.id)>-1,n=Math.min(p.photos.length,4);
+  return '<article class="card" data-id="'+esc(p.id)+'"><div class="ph"><div class="av">'+esc((p.author||'?').charAt(0).toUpperCase())+'</div><div><b>'+esc(p.author)+'</b><small>'+ago(p.ts)+'</small></div><span class="spot">📍 '+esc(p.spot)+'</span></div>'+
+  '<div class="imgs n'+n+'">'+p.photos.slice(0,4).map(function(u,i){return '<img src="'+u+'" alt="Photo '+(i+1)+' at '+esc(p.spot)+'" data-a="zoom" loading="lazy">'}).join('')+'</div>'+
+  (p.caption?'<div class="cap">'+esc(p.caption)+'</div>':'')+
+  '<div class="acts"><button type="button" data-a="like" class="'+(liked?'liked':'')+'">'+(liked?'❤️':'🤍')+' '+p.likes.length+'</button><button type="button" data-a="cm">💬 '+p.comments.length+'</button>'+(mine?'<button type="button" class="del" data-a="del">Delete</button>':'')+'</div>'+
+  '<div class="cm" id="cm-'+esc(p.id)+'" hidden>'+p.comments.map(function(c){return '<p><b>'+esc(c.a)+'</b> '+esc(c.t)+'</p>'}).join('')+
+  '<form data-a="addcm"><input maxlength="300" placeholder="Add a comment…" aria-label="Comment"><button class="btn sm" type="submit">Send</button></form></div></article>';
+}
+$('feed').addEventListener('click',function(e){
+  var t=e.target.closest('[data-a]');if(!t||t.tagName==='FORM')return;
+  var card=t.closest('article'),p=posts.filter(function(x){return x.id===card.dataset.id})[0];if(!p)return;
+  var a=t.dataset.a;
+  if(a==='zoom'){$('lbImg').src=t.src;$('lb').classList.add('open')}
+  if(a==='like')ensureMe(function(){var i=p.likes.indexOf(me.id);if(i>-1)p.likes.splice(i,1);else p.likes.push(me.id);savePosts();render()});
+  if(a==='cm'){var c=$('cm-'+p.id);c.hidden=!c.hidden}
+  if(a==='del'&&confirm('Delete this post?')){posts=posts.filter(function(x){return x.id!==p.id});savePosts();render()}
+});
+$('feed').addEventListener('submit',function(e){
+  e.preventDefault();
+  var card=e.target.closest('article'),p=posts.filter(function(x){return x.id===card.dataset.id})[0],inp=e.target.querySelector('input'),txt=inp.value.trim();
+  if(!p||!txt)return;
+  ensureMe(function(){
+    p.comments.push({a:me.name,t:txt,ts:Date.now()});
+    if(!savePosts()){alert('Storage is full on this device.');p.comments.pop();return}
+    render();var c=$('cm-'+p.id);if(c)c.hidden=false;
+  });
+});
+$('lb').addEventListener('click',function(){this.classList.remove('open')});
+
+/* composer */
+function compress(file){
+  return new Promise(function(res,rej){
+    if(!/^image\//.test(file.type)||file.size>25*1048576){rej(new Error('bad'));return}
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var m=1000,w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');
+      c.width=Math.round(w*s);c.height=Math.round(h*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.72));
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);rej(new Error('bad'))};
+    im.src=url;
+  });
+}
+function paintPrev(){
+  $('previews').innerHTML=pending.map(function(u,i){return '<div><img src="'+u+'" alt="Selected photo '+(i+1)+'"><button type="button" data-i="'+i+'" aria-label="Remove photo">✕</button></div>'}).join('');
+}
+$('photos').addEventListener('change',function(){
+  var files=Array.prototype.slice.call(this.files,0,4-pending.length),inp=this;
+  Promise.all(files.map(function(f){return compress(f).catch(function(){return null})})).then(function(r){
+    r.forEach(function(u){if(u&&pending.length<4)pending.push(u)});
+    if(r.some(function(u){return !u}))alert('Some files were skipped. Use photos under 25 MB.');
+    inp.value='';paintPrev();
+  });
+});
+$('previews').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;pending.splice(+b.dataset.i,1);paintPrev()});
+function openPost(){ensureMe(function(){$('postModal').classList.add('open')})}
+function closePost(){$('postModal').classList.remove('open')}
+$('fab').addEventListener('click',openPost);
+$('cancelBtn').addEventListener('click',closePost);
+$('postModal').addEventListener('click',function(e){if(e.target===this)closePost()});
+$('postBtn').addEventListener('click',function(){
+  if(!pending.length){alert('Add at least one photo.');return}
+  var p={id:'p'+Date.now().toString(36),uid:me.id,author:me.name,spot:$('spot').value,caption:$('cap').value.trim(),photos:pending.slice(),likes:[],comments:[],ts:Date.now()};
+  posts.push(p);
+  if(!savePosts()){posts.pop();alert('This device is out of space for photos. Delete an old post and try again.');return}
+  pending=[];$('cap').value='';paintPrev();closePost();filter='';paintChips();render();window.scrollTo(0,0);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){$('lb').classList.remove('open');closePost()}});
+
+paintMe();paintChips();render();
+})();
+</script>
+</body>
+</html>

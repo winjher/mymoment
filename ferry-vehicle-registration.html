@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ferry Vehicle Registration – GO Marinduque</title>
+<style>
+:root{--teal:#3f8f8a;--teal-d:#2d6b68;--sand:#f1f8f7;--ink:#22363a;--muted:#5f7b7d;--card:#fff;--line:#d3e8e4;--gold:#f3d27a;--red:#b3261e;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--sand:#0f1f1e;--ink:#e4f2ef;--muted:#9dbcb8;--card:#172b29;--line:#2c4a47;--teal:#7fd1c6;--teal-d:#a6e3da}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:var(--safe-t) 0 calc(var(--safe-b) + 24px)}
+header{background:linear-gradient(135deg,#5aa9a0,#3f8f8a 55%,#8fbfa8);color:#fff;padding:22px 16px 18px;border-radius:0 0 26px 26px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:6px 0 10px;font-size:.88rem;opacity:.95}
+header a{color:#fff;font-size:.85rem;font-weight:700}
+.tabs{display:flex;gap:6px;max-width:760px;margin:14px auto 0;padding:0 12px}
+.tabs button{flex:1;padding:11px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--muted);font-weight:700;font-size:.9rem;cursor:pointer}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:760px;margin:0 auto;padding:14px 12px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+h2{font-size:1.05rem;margin:0 0 10px;color:var(--teal-d)}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:var(--sand);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cats label{margin:0;display:block}
+.cats input{position:absolute;opacity:0;width:1px;height:1px}
+.cats span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;border:2px solid var(--line);border-radius:12px;font-size:.7rem;font-weight:700;color:var(--ink);background:var(--sand);cursor:pointer;text-align:center}
+.cats span b{font-size:1.4rem;font-weight:400}
+.cats input:checked+span{border-color:var(--teal);background:rgba(63,143,138,.16)}
+.cats input:focus-visible+span{outline:3px solid var(--gold)}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--teal-d);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--teal-d);border:2px solid var(--teal)}
+.btn.sm{display:inline-block;width:auto;margin:0;padding:8px 12px;font-size:.82rem}
+.hint{font-size:.78rem;color:var(--muted);margin-top:6px}
+.season-tag{display:inline-block;background:var(--gold);color:#4a3b00;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item{border-bottom:1px solid var(--line);padding:10px 0}
+.item:last-child{border:0}
+.item b{font-size:.95rem}.item small{display:block;color:var(--muted);margin-top:2px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:7px 4px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.tbl{overflow-x:auto}
+.empty{color:var(--muted);text-align:center;padding:18px 4px;font-size:.9rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;z-index:50}
+.modal.open{display:flex}
+.modal-in{width:100%;max-width:430px}
+#ticket{background:#fff;color:#111;border:2px dashed #444;border-radius:12px;padding:16px;font-family:"Courier New",monospace}
+#ticket h3{margin:0;text-align:center;font-size:1.05rem}
+#ticket .sub{text-align:center;font-size:.75rem;margin-bottom:8px}
+#ticket .no{text-align:center;font-size:1.25rem;font-weight:700;letter-spacing:1px;border:2px solid #111;padding:6px;margin:8px 0}
+#ticket dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.82rem}
+#ticket dt{font-weight:700}#ticket dd{margin:0;word-break:break-word}
+#ticket .stub{margin-top:10px;border-top:2px dashed #444;padding-top:8px;font-size:.72rem;text-align:center}
+.modal-btns{display:flex;gap:8px;margin-top:10px}
+.modal-btns .btn{margin:0}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+.meter i{display:block;height:100%;background:var(--teal)}
+.meter.warn i{background:#e0a100}.meter.over i{background:var(--red)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum div{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:10px}
+.sum b{display:block;font-size:1.2rem;color:var(--teal-d)}
+.sum span{font-size:.74rem;color:var(--muted)}
+.alert{background:#fde8e6;color:#7a1410;border:1px solid var(--red);border-radius:10px;padding:10px;font-size:.88rem;font-weight:600;margin:8px 0}
+.link-box{font-size:.75rem;word-break:break-all;background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:6px;margin-top:6px}
+.ferry-mode .admin-only{display:none!important}
+@media print{
+  body{background:#fff;padding:0}
+  header,.tabs,main,.modal-btns{display:none!important}
+  .modal{position:static;display:block!important;background:none;padding:0}
+  .modal-in{max-width:100%}
+  #ticket{border:2px dashed #000}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ferry Vehicle Registration</h1>
+  <p>Register bicycles, motorcycles, tricycles, cars and trucks. Print the ticket and keep a travel history.</p>
+  <a href="https://go-marinduque.vercel.app/">← Back to GO Marinduque</a>
+  <br>
+  <a href="go_social.html">📸 GO Marinduque Moments</a>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="on" data-p="reg">Register</button><button data-p="man">Manifest</button>
+  <button data-p="hist" class="admin-only">History</button>
+  <button data-p="ana" class="admin-only">Analytics</button><button data-p="fer" class="admin-only">Ferries</button>
+</div>
+
+<main>
+<section class="pane on" id="reg">
+  <form class="card" id="f" autocomplete="off">
+    <h2>New ferry ticket</h2>
+    <label>Vehicle type</label>
+    <div class="cats" id="cats"></div>
+
+    <div class="two">
+      <div><label for="date">Travel date</label><input type="date" id="date" required></div>
+      <div><label for="time">Departure time</label><input type="time" id="time"></div>
+    </div>
+    <p class="hint">Season: <span class="season-tag" id="seasonTag">–</span></p>
+
+    <div class="two">
+      <div><label for="route">Route</label>
+        <select id="route">
+          <option>Balanacan (Mogpog) → Dalahican (Lucena)</option>
+          <option>Dalahican (Lucena) → Balanacan (Mogpog)</option>
+          <option>Cawit (Boac) → Dalahican (Lucena)</option>
+          <option>Dalahican (Lucena) → Cawit (Boac)</option>
+          <option>Buyabod (Sta. Cruz) → Dalahican (Lucena)</option>
+          <option>Dalahican (Lucena) → Buyabod (Sta. Cruz)</option>
+        </select></div>
+      <div><label for="vessel">Ferry boat</label><select id="vessel"></select></div>
+    </div>
+
+    <div class="two">
+      <div><label for="plate">Plate no.</label><input id="plate" placeholder="Not needed for bicycles" style="text-transform:uppercase"></div>
+      <div><label for="color">Color</label><input id="color"></div>
+    </div>
+    <div class="two">
+      <div><label for="make">Make / model</label><input id="make" placeholder="e.g. Honda TMX 155"></div>
+      <div><label for="fare">Fare paid (₱)</label><input type="number" id="fare" min="0" step="0.01"></div>
+    </div>
+
+    <label for="owner">Owner’s full name</label><input id="owner" required>
+    <div class="two">
+      <div><label for="contact">Contact no.</label><input id="contact" type="tel" required></div>
+      <div><label for="driver">Driver (if different)</label><input id="driver"></div>
+    </div>
+    <label for="address">Home address</label><input id="address">
+    <div class="two">
+      <div><label for="pax">Passengers on board</label><input type="number" id="pax" min="0" value="1"></div>
+      <div><label for="weight">Vehicle + cargo weight (kg)</label><input type="number" id="weight" min="0" placeholder="Total weight"></div>
+    </div>
+    <label for="cargo">Cargo / remarks</label><textarea id="cargo" rows="2"></textarea>
+
+    <button class="btn" type="submit">Save and create ticket</button>
+  </form>
+</section>
+
+<section class="pane" id="hist">
+  <div class="card">
+    <h2>Registration history</h2>
+    <input id="q" type="search" placeholder="Search name, plate, ticket no.">
+    <div class="two" style="margin-top:8px">
+      <select id="hSeason"></select>
+      <select id="hCat"></select>
+    </div>
+    <p class="hint" id="hCount"></p>
+    <div id="list"></div>
+  </div>
+  <div class="card">
+    <h2>Backup</h2>
+    <p class="hint" style="margin-top:0">Records are saved in this browser on this device. Export a backup regularly.</p>
+    <div class="row">
+      <button class="btn alt sm" id="expCsv" type="button">Export CSV</button>
+      <button class="btn alt sm" id="expJson" type="button">Backup (JSON)</button>
+      <button class="btn alt sm" id="impBtn" type="button">Restore</button>
+      <input type="file" id="impFile" accept=".json" hidden>
+    </div>
+  </div>
+</section>
+
+<section class="pane" id="ana">
+  <div class="card">
+    <div class="row"><h2 style="margin:0">Holiday season visits</h2><select id="aYear" style="width:auto"></select></div>
+    <p class="hint">Each saved ticket counts as one vehicle visit in the season of its travel date.</p>
+    <div id="seasonBars"></div>
+  </div>
+  <div class="card"><h2>Vehicle types by season</h2><div class="tbl" id="matrix"></div></div>
+  <div class="card"><h2>Busiest routes</h2><div id="routes"></div></div>
+  <div class="card"><h2>Year over year</h2><div class="tbl" id="yoy"></div></div>
+</section>
+<section class="pane" id="fer">
+  <form class="card" id="ff">
+    <h2>Register a ferry boat</h2>
+    <label for="fName">Ferry boat name</label><input id="fName" required>
+    <div class="two">
+      <div><label for="fPax">Max passengers</label><input type="number" id="fPax" min="1" required></div>
+      <div><label for="fKg">Max total load (kg)</label><input type="number" id="fKg" min="1" required></div>
+    </div>
+    <div class="two">
+      <div><label for="fAvg">Avg. passenger weight (kg)</label><input type="number" id="fAvg" min="30" value="70"></div>
+      <div><label for="fCode">Access code (optional)</label><input id="fCode"></div>
+    </div>
+    <p class="hint">Max total load counts the estimated passenger weight plus vehicles and cargo.</p>
+    <button class="btn" type="submit">Register ferry and create link</button>
+  </form>
+  <div class="card"><h2>Registered ferry boats</h2><div id="fList"></div></div>
+</section>
+
+<section class="pane" id="man">
+  <div class="card">
+    <div class="two">
+      <div id="mFerryWrap"><label for="mFerry">Ferry boat</label><select id="mFerry"></select></div>
+      <div><label for="mDate">Trip date</label><input type="date" id="mDate"></div>
+    </div>
+    <div id="mBody"></div>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-in">
+    <div id="ticket"></div>
+    <div class="modal-btns">
+      <button class="btn" id="printBtn" type="button">Print ticket</button>
+      <button class="btn alt" id="closeBtn" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var KEY='gom_ferry_records_v1';
+var CATS=[['bicycle','🚲','Bicycle'],['motorcycle','🏍️','Motorcycle'],['tricycle','🛺','Tricycle'],['car','🚗','Car'],['truck','🚚','Truck'],['passenger','🧍','Passengers']];
+var SEASONS=['Holy Week / Moriones','Undas (All Saints)','Christmas & New Year','Summer vacation','Regular days'];
+var $=function(id){return document.getElementById(id)};
+var records=load();
+var FKEY='gom_ferries_v1';
+function loadF(){try{var r=JSON.parse(localStorage.getItem(FKEY)||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}}
+function saveF(){try{localStorage.setItem(FKEY,JSON.stringify(ferries))}catch(e){alert('Could not save the ferry list.')}}
+var ferries=loadF();
+function ferryById(id){return ferries.filter(function(f){return f.id===id})[0]}
+var FID=new URLSearchParams(location.search).get('ferry');
+var MODE=FID?'ferry':'admin';
+
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('Could not save. Browser storage may be full or blocked.')}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n,l){n=String(n);while(n.length<(l||2))n='0'+n;return n}
+function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][2];return k}
+
+/* ---------- Seasons ---------- */
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function seasonOf(ds){
+  var p=ds.split('-'),y=+p[0],m=+p[1],d=+p[2],dt=new Date(y,m-1,d);
+  var e=easter(y),start=new Date(e.getFullYear(),e.getMonth(),e.getDate()-7);
+  if(dt>=start&&dt<=e)return{name:SEASONS[0],year:y,label:SEASONS[0]+' '+y};
+  if((m===10&&d>=28)||(m===11&&d<=3))return{name:SEASONS[1],year:y,label:SEASONS[1]+' '+y};
+  if(m===12&&d>=15)return{name:SEASONS[2],year:y,label:SEASONS[2]+' '+y+'–'+String(y+1).slice(2)};
+  if(m===1&&d<=5)return{name:SEASONS[2],year:y-1,label:SEASONS[2]+' '+(y-1)+'–'+String(y).slice(2)};
+  if(m===4||m===5)return{name:SEASONS[3],year:y,label:SEASONS[3]+' '+y};
+  return{name:SEASONS[4],year:y,label:SEASONS[4]+' '+y};
+}
+
+/* ---------- Tabs ---------- */
+function showPane(p){
+  document.querySelectorAll('.pane').forEach(function(x){x.classList.toggle('on',x.id===p)});
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});
+  if(p==='hist')renderHist();if(p==='ana')renderAna();if(p==='fer')renderFerries();if(p==='man')renderMan();
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){showPane(b.dataset.p)})});
+
+/* ---------- Form ---------- */
+$('cats').innerHTML=CATS.map(function(c,i){return '<label><input type="radio" name="cat" value="'+c[0]+'"'+(i===1?' checked':'')+'><span><b>'+c[1]+'</b>'+c[2]+'</span></label>'}).join('');
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+$('date').value=today();
+function tagSeason(){var v=$('date').value;$('seasonTag').textContent=v?seasonOf(v).label:'–'}
+$('date').addEventListener('change',tagSeason);tagSeason();
+function curCat(){return document.querySelector('input[name=cat]:checked').value}
+function togglePlate(){var c=curCat(),b=c==='bicycle'||c==='passenger';$('plate').required=!b;$('plate').placeholder=b?'Not needed for this type':'Required'}
+$('cats').addEventListener('change',togglePlate);togglePlate();
+
+function nextNo(ds){
+  var base='GOM-'+ds.replace(/-/g,'-').replace(/-/g,''),n=0;
+  records.forEach(function(r){if(r.id.indexOf(base)===0){var k=parseInt(r.id.split('-')[2],10);if(k>n)n=k}});
+  return base+'-'+pad(n+1,4);
+}
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ds=$('date').value;if(!ds)return;
+  var r={id:nextNo(ds),created:new Date().toISOString(),date:ds,time:$('time').value,route:$('route').value,ferryId:$('vessel').value,vessel:(ferryById($('vessel').value)||{}).name||'',
+    cat:curCat(),plate:$('plate').value.trim().toUpperCase(),make:$('make').value.trim(),color:$('color').value.trim(),
+    owner:$('owner').value.trim(),contact:$('contact').value.trim(),driver:$('driver').value.trim(),address:$('address').value.trim(),
+    pax:$('pax').value,weight:$('weight').value,fare:$('fare').value,cargo:$('cargo').value.trim()};
+  records.push(r);save();
+  $('f').reset();$('date').value=ds;$('pax').value=1;tagSeason();togglePlate();
+  openTicket(r);
+});
+
+/* ---------- Ticket ---------- */
+function openTicket(r){
+  var s=seasonOf(r.date);
+  var rows=[['Type',catName(r.cat)],['Plate',r.plate||'—'],['Vehicle',[r.make,r.color].filter(Boolean).join(', ')||'—'],
+    ['Owner',r.owner],['Contact',r.contact],['Driver',r.driver||r.owner],['Passengers',r.pax||0],
+    ['Date',r.date+(r.time?' '+r.time:'')],['Route',r.route],['Vessel',r.vessel||'—'],
+    ['Load',(r.weight?r.weight+' kg':'—')+(r.cargo?' / '+r.cargo:'')],['Est. total weight',estKg(r)+' kg'],['Fare',r.fare?'₱'+Number(r.fare).toFixed(2):'—'],['Season',s.label]];
+  $('ticket').innerHTML='<h3>GO MARINDUQUE FERRY</h3><div class="sub">Vehicle registration ticket</div><div class="no">'+esc(r.id)+'</div><dl>'+
+    rows.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>'}).join('')+'</dl><div class="stub">Present this ticket at the port. Issued '+esc(r.created.slice(0,16).replace('T',' '))+'</div>';
+  $('modal').classList.add('open');
+}
+$('printBtn').addEventListener('click',function(){window.print()});
+$('closeBtn').addEventListener('click',function(){$('modal').classList.remove('open')});
+
+/* ---------- History ---------- */
+function fillFilters(){
+  var seasons={};records.forEach(function(r){var s=seasonOf(r.date);seasons[s.label]=1});
+  var keep=$('hSeason').value;
+  $('hSeason').innerHTML='<option value="">All seasons</option>'+Object.keys(seasons).sort().reverse().map(function(k){return '<option>'+esc(k)+'</option>'}).join('');
+  $('hSeason').value=keep;
+  var kc=$('hCat').value;
+  $('hCat').innerHTML='<option value="">All vehicles</option>'+CATS.map(function(c){return '<option value="'+c[0]+'">'+c[2]+'</option>'}).join('');
+  $('hCat').value=kc;
+}
+function renderHist(){
+  fillFilters();
+  var q=$('q').value.toLowerCase(),sf=$('hSeason').value,cf=$('hCat').value;
+  var list=records.filter(function(r){
+    if(cf&&r.cat!==cf)return false;
+    if(sf&&seasonOf(r.date).label!==sf)return false;
+    return !q||(r.id+' '+r.owner+' '+r.plate+' '+r.contact).toLowerCase().indexOf(q)>-1;
+  }).sort(function(a,b){return b.created<a.created?-1:1});
+  $('hCount').textContent=list.length+' of '+records.length+' records';
+  $('list').innerHTML=list.length?list.map(function(r){
+    return '<div class="item"><div class="row"><b>'+esc(r.id)+'</b><span class="season-tag">'+esc(seasonOf(r.date).name)+'</span></div>'+
+    '<small>'+esc(catName(r.cat))+(r.plate?' · '+esc(r.plate):'')+' · '+esc(r.owner)+'</small><small>'+esc(r.date)+' · '+esc(r.route)+'</small>'+
+    '<div class="row" style="margin-top:6px;justify-content:flex-start"><button class="btn alt sm" data-a="print" data-id="'+esc(r.id)+'">Reprint</button><button class="btn alt sm" data-a="del" data-id="'+esc(r.id)+'">Delete</button></div></div>';
+  }).join(''):'<div class="empty">No tickets yet. Register a vehicle to start the history.</div>';
+}
+['q','hSeason','hCat'].forEach(function(id){$(id).addEventListener('input',renderHist)});
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var r=records.filter(function(x){return x.id===b.dataset.id})[0];if(!r)return;
+  if(b.dataset.a==='print')openTicket(r);
+  if(b.dataset.a==='del'&&confirm('Delete ticket '+r.id+'? This cannot be undone.')){records=records.filter(function(x){return x.id!==r.id});save();renderHist()}
+});
+
+/* ---------- Analytics ---------- */
+function renderAna(){
+  var years={};records.forEach(function(r){years[seasonOf(r.date).year]=1});
+  var ys=Object.keys(years).sort().reverse();
+  var cur=$('aYear').value;
+  $('aYear').innerHTML=ys.length?ys.map(function(y){return '<option>'+y+'</option>'}).join(''):'<option>'+new Date().getFullYear()+'</option>';
+  if(cur&&ys.indexOf(cur)>-1)$('aYear').value=cur;
+  var y=+$('aYear').value;
+  var inYear=records.filter(function(r){return seasonOf(r.date).year===y});
+  if(!inYear.length){
+    var msg='<div class="empty">No visits recorded for '+y+' yet.</div>';
+    $('seasonBars').innerHTML=msg;$('matrix').innerHTML=msg;$('routes').innerHTML=msg;
+  }else{
+    var counts={};SEASONS.forEach(function(s){counts[s]=0});
+    inYear.forEach(function(r){counts[seasonOf(r.date).name]++});
+    var max=Math.max.apply(null,SEASONS.map(function(s){return counts[s]}))||1;
+    $('seasonBars').innerHTML=SEASONS.map(function(s){return '<div style="margin:10px 0"><div class="row"><span>'+s+'</span><b>'+counts[s]+'</b></div><div class="bar"><i style="width:'+(counts[s]/max*100)+'%"></i></div></div>'}).join('')+'<p class="hint">Total this year: <b>'+inYear.length+'</b> vehicles</p>';
+    var head='<tr><th>Season</th>'+CATS.map(function(c){return '<th title="'+c[2]+'">'+c[1]+'</th>'}).join('')+'<th>Total</th></tr>';
+    $('matrix').innerHTML='<table>'+head+SEASONS.map(function(s){
+      var tot=0;
+      return '<tr><td>'+s+'</td>'+CATS.map(function(c){var n=inYear.filter(function(r){return r.cat===c[0]&&seasonOf(r.date).name===s}).length;tot+=n;return '<td>'+n+'</td>'}).join('')+'<td><b>'+tot+'</b></td></tr>';
+    }).join('')+'</table>';
+    var rc={};inYear.forEach(function(r){rc[r.route]=(rc[r.route]||0)+1});
+    var rk=Object.keys(rc).sort(function(a,b){return rc[b]-rc[a]}).slice(0,5),rm=rc[rk[0]];
+    $('routes').innerHTML=rk.map(function(k){return '<div style="margin:8px 0"><div class="row"><small>'+esc(k)+'</small><b>'+rc[k]+'</b></div><div class="bar"><i style="width:'+(rc[k]/rm*100)+'%"></i></div></div>'}).join('');
+  }
+  var allY=ys.slice().reverse();
+  if(!allY.length){$('yoy').innerHTML='<div class="empty">Comparisons appear once you have records.</div>';return}
+  $('yoy').innerHTML='<table><tr><th>Season</th>'+allY.map(function(a){return '<th>'+a+'</th>'}).join('')+'</tr>'+SEASONS.map(function(s){
+    return '<tr><td>'+s+'</td>'+allY.map(function(a){return '<td>'+records.filter(function(r){var x=seasonOf(r.date);return x.year==a&&x.name===s}).length+'</td>'}).join('')+'</tr>';
+  }).join('')+'</table>';
+}
+$('aYear').addEventListener('change',renderAna);
+
+/* ---------- Export / Import ---------- */
+function download(name,text,type){
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+$('expCsv').addEventListener('click',function(){
+  if(!records.length){alert('No records to export yet.');return}
+  var cols=['id','date','time','season','route','vessel','cat','plate','make','color','owner','contact','driver','address','pax','weight','fare','cargo','created'];
+  var lines=[cols.join(',')].concat(records.map(function(r){
+    return cols.map(function(c){var v=c==='season'?seasonOf(r.date).label:r[c];return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',');
+  }));
+  download('ferry-registrations.csv','\ufeff'+lines.join('\n'),'text/csv');
+});
+$('expJson').addEventListener('click',function(){download('ferry-backup-'+today()+'.json',JSON.stringify(records,null,1),'application/json')});
+$('impBtn').addEventListener('click',function(){$('impFile').click()});
+$('impFile').addEventListener('change',function(){
+  var f=this.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{
+      var data=JSON.parse(rd.result);if(!Array.isArray(data))throw 0;
+      var have={};records.forEach(function(r){have[r.id]=1});
+      var add=data.filter(function(r){return r&&r.id&&r.date&&!have[r.id]});
+      records=records.concat(add);save();renderHist();alert(add.length+' records restored.');
+    }catch(e){alert('That file is not a valid backup.')}
+  };
+  rd.readAsText(f);this.value='';
+});
+function avgFor(r){var f=ferryById(r.ferryId);return f&&f.avgKg?f.avgKg:70}
+function estKg(r){return Math.round((+r.weight||0)+(+r.pax||0)*avgFor(r))}
+
+function fillFerrySelects(){
+  var all=ferries.map(function(f){return '<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>'}).join('');
+  var mine=ferries.filter(function(f){return f.id===FID}).map(function(f){return '<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>'}).join('');
+  var cur=$('mFerry').value;
+  $('vessel').innerHTML=MODE==='ferry'?mine:'<option value="">— not assigned —</option>'+all;
+  $('mFerry').innerHTML=(MODE==='ferry'?mine:all)||'<option value="">No ferry registered</option>';
+  if(cur&&MODE!=='ferry')$('mFerry').value=cur;
+}
+function renderFerries(){
+  var base=location.href.split('?')[0].split('#')[0];
+  $('fList').innerHTML=ferries.length?ferries.map(function(f){
+    var link=base+'?ferry='+encodeURIComponent(f.id);
+    return '<div class="item"><div class="row"><b>'+esc(f.name)+'</b><small>'+f.maxPax+' passengers · '+f.maxKg+' kg max</small></div>'+
+    '<div class="link-box">'+esc(link)+'</div>'+
+    '<div class="row" style="margin-top:6px;justify-content:flex-start"><button class="btn alt sm" data-a="copy" data-l="'+esc(link)+'">Copy link</button>'+
+    '<a class="btn alt sm" href="'+esc(link)+'" target="_blank" rel="noopener" style="text-decoration:none">Open</a>'+
+    '<button class="btn alt sm" data-a="rm" data-id="'+esc(f.id)+'">Remove</button></div></div>';
+  }).join(''):'<div class="empty">No ferry boats yet. Register one to get its link.</div>';
+}
+$('ff').addEventListener('submit',function(e){
+  e.preventDefault();
+  ferries.push({id:'F'+Date.now().toString(36),name:$('fName').value.trim(),maxPax:+$('fPax').value,maxKg:+$('fKg').value,avgKg:+$('fAvg').value||70,code:$('fCode').value.trim(),created:new Date().toISOString()});
+  saveF();$('ff').reset();$('fAvg').value=70;fillFerrySelects();renderFerries();
+});
+$('fList').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a==='copy'){
+    var l=b.dataset.l;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(l).then(function(){b.textContent='Copied'}).catch(function(){prompt('Copy this link',l)})}
+    else prompt('Copy this link',l);
+  }
+  if(b.dataset.a==='rm'&&confirm('Remove this ferry boat and its link? Past tickets stay in History.')){
+    ferries=ferries.filter(function(f){return f.id!==b.dataset.id});saveF();fillFerrySelects();renderFerries();
+  }
+});
+
+function renderMan(){
+  var f=ferryById($('mFerry').value),ds=$('mDate').value||today();
+  if(!f){$('mBody').innerHTML='<div class="empty">Register a ferry boat first in the Ferries tab.</div>';return}
+  var list=records.filter(function(r){return r.ferryId===f.id&&r.date===ds});
+  var pax=0,cargo=0,veh=0;
+  list.forEach(function(r){pax+=+r.pax||0;cargo+=+r.weight||0;if(r.cat!=='passenger')veh++});
+  var avg=f.avgKg||70,paxKg=pax*avg,tot=cargo+paxKg;
+  function meter(v,m){var q=m?v/m*100:0;return '<div class="meter '+(q>100?'over':q>=90?'warn':'')+'"><i style="width:'+Math.min(q,100)+'%"></i></div>'}
+  var al='';
+  if(pax>f.maxPax)al+='<div class="alert">Passengers are over the limit by '+(pax-f.maxPax)+'.</div>';
+  if(tot>f.maxKg)al+='<div class="alert">Total load is over the limit by '+Math.round(tot-f.maxKg).toLocaleString()+' kg.</div>';
+  $('mBody').innerHTML=al+'<h2 style="margin-top:12px">'+esc(f.name)+' · '+esc(ds)+'</h2><div class="sum">'+
+    '<div><b>'+pax+'</b><span>Total passengers</span></div>'+
+    '<div><b>'+paxKg.toLocaleString()+' kg</b><span>Est. passenger weight ('+avg+' kg each)</span></div>'+
+    '<div><b>'+veh+'</b><span>Vehicles loaded</span></div>'+
+    '<div><b>'+cargo.toLocaleString()+' kg</b><span>Vehicles and cargo</span></div></div>'+
+    '<h2 style="margin-top:14px">Capacity</h2>'+
+    '<div class="row"><small>Passengers</small><b>'+pax+' / '+f.maxPax+'</b></div>'+meter(pax,f.maxPax)+
+    '<div class="row"><small>Total load</small><b>'+Math.round(tot).toLocaleString()+' / '+f.maxKg.toLocaleString()+' kg</b></div>'+meter(tot,f.maxKg)+
+    '<p class="hint">Remaining: '+Math.max(f.maxPax-pax,0)+' seats · '+Math.max(Math.round(f.maxKg-tot),0).toLocaleString()+' kg</p>'+
+    '<h2 style="margin-top:14px">Manifest ('+list.length+')</h2>'+
+    (list.length?list.map(function(r){
+      return '<div class="item"><div class="row"><b>'+esc(r.id)+'</b><small>'+esc(catName(r.cat))+'</small></div>'+
+      '<small>'+(r.plate?esc(r.plate)+' · ':'')+esc(r.owner)+'</small><small>'+(+r.pax||0)+' passengers · '+(+r.weight||0)+' kg vehicle and cargo</small>'+
+      '<div class="row" style="margin-top:6px;justify-content:flex-start"><button class="btn alt sm" data-a="t" data-id="'+esc(r.id)+'">Ticket</button>'+
+      '<button class="btn alt sm" data-a="e" data-id="'+esc(r.id)+'">Edit weight</button>'+
+      '<button class="btn alt sm" data-a="x" data-id="'+esc(r.id)+'">Remove</button></div></div>';
+    }).join(''):'<div class="empty">Nothing loaded for this date yet. Use Register to add cargo or passengers.</div>');
+}
+$('mFerry').addEventListener('change',renderMan);
+$('mDate').addEventListener('change',renderMan);
+$('mBody').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var r=records.filter(function(x){return x.id===b.dataset.id})[0];if(!r)return;
+  if(b.dataset.a==='t')openTicket(r);
+  if(b.dataset.a==='e'){
+    var w=prompt('Vehicle + cargo weight (kg)',r.weight||'');if(w===null)return;
+    var q=prompt('Passengers on board',r.pax||0);if(q===null)return;
+    if(isNaN(+w)||isNaN(+q)||+w<0||+q<0){alert('Enter numbers only.');return}
+    r.weight=w;r.pax=q;save();renderMan();
+  }
+  if(b.dataset.a==='x'&&confirm('Remove '+r.id+' from the manifest?')){records=records.filter(function(x){return x.id!==r.id});save();renderMan()}
+});
+
+$('mDate').value=today();
+fillFerrySelects();
+if(MODE==='ferry'){
+  var fy=ferryById(FID),blocked=false;
+  document.body.classList.add('ferry-mode');
+  if(!fy){
+    blocked=true;
+    document.querySelector('main').innerHTML='<div class="card"><h2>Ferry link not found</h2><p class="hint">This ferry boat is not registered on this device. Ask the port office for a new link.</p></div>';
+    document.querySelector('.tabs').style.display='none';
+  }else if(fy.code){
+    var okKey='gom_ok_'+fy.id,ok=false;
+    try{ok=sessionStorage.getItem(okKey)==='1'}catch(e){}
+    if(!ok){
+      var c=prompt('Access code for '+fy.name);
+      if(c!==null&&c===fy.code){try{sessionStorage.setItem(okKey,'1')}catch(e){}}
+      else{
+        blocked=true;
+        document.querySelector('main').innerHTML='<div class="card"><h2>Access code needed</h2><p class="hint">Reload the page and enter the code for this ferry boat.</p></div>';
+        document.querySelector('.tabs').style.display='none';
+      }
+    }
+  }
+  if(!blocked){
+    document.querySelector('header h1').textContent=fy.name+' · Cargo and passenger manifest';
+    document.querySelector('header p').textContent='Register vehicles, cargo and passengers loaded on this ferry boat.';
+    document.querySelector('header a').style.display='none';
+    document.querySelector('.tabs button[data-p=reg]').textContent='Add cargo';
+    showPane('man');
+  }
+}
+renderHist();
+})();
+</script>
+</body>
+</html>
