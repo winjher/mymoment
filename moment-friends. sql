@@ -1,0 +1,33 @@
+-- MOMENTS: friends + video support
+-- Run after the other setup files
+
+-- 1) Videos: remember if a moment is a photo or video, allow files up to 50 MB
+alter table public.moments add column if not exists media_type text default 'image';
+update storage.buckets set file_size_limit = 52428800 where id = 'moments';
+
+-- 2) Friendships (a request is "pending" until the other person accepts)
+create table if not exists public.friendships (
+  id         bigint generated always as identity primary key,
+  requester  uuid not null default auth.uid() references public.profiles(id) on delete cascade,
+  addressee  uuid not null references public.profiles(id) on delete cascade,
+  status     text not null default 'pending' check (status in ('pending','accepted')),
+  created_at timestamptz default now(),
+  unique (requester, addressee),
+  check (requester <> addressee)
+);
+
+alter table public.friendships enable row level security;
+
+drop policy if exists "see own friendships" on public.friendships;
+drop policy if exists "send request"        on public.friendships;
+drop policy if exists "accept request"      on public.friendships;
+drop policy if exists "remove friendship"   on public.friendships;
+
+create policy "see own friendships" on public.friendships for select to authenticated
+  using (auth.uid() in (requester, addressee));
+create policy "send request" on public.friendships for insert to authenticated
+  with check (auth.uid() = requester and status = 'pending');
+create policy "accept request" on public.friendships for update to authenticated
+  using (auth.uid() = addressee) with check (auth.uid() = addressee);
+create policy "remove friendship" on public.friendships for delete to authenticated
+  using (auth.uid() in (requester, addressee));
